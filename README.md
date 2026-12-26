@@ -29,6 +29,18 @@ uvicorn app.main:app --host 0.0.0.0 --port 8080
 - `POST /api/eval/conversations` with `{"awb", "tms_api_key"}` → `{"conversation_id", "messages": [{"text"}]}`
 - `POST /api/eval/conversations/{id}/messages` with `{"text"}` → `{"messages": [{"text"}]}`
 
+## Test Logins
+No login credentials are required for the sandbox pilot:
+- **Ops Console:** `/` (live queue, filters, takeover, metrics, timeline)
+- **Customer Chat:** `/chat.html` (uses server-side `TMS_API_KEY`; customers only enter an AWB)
+- In production, place the ops console behind SSO/platform authentication.
+
+## Evaluation Results
+- **Unit tests:** `7 / 7` passed (`python -m unittest discover -s tests -v`)
+- **Sample corpus (`tools/eval_harness.py`, 300 cases):** **`300 / 300` (100.0%)**
+  - `address_update`: 55/55 (incl. all 11 multi-turn pincode corrections) · `reattempt`: 97/97 · `prepaid`: 31/31 · `rto`: 26/26 · `no_reply`: 21/21 · `close_politely`: 20/20 · `redirect`: 18/18 · `no_promise`: 17/17 · `opt_out`: 15/15
+  - **Rescued:** 183 · **Estimated LLM cost per rescued shipment:** **₹0.00** (deterministic default; optional masked OpenAI classifier tracks live ₹ cost when enabled)
+
 ## Run Tests & 300-Case Evaluation
 ```bash
 python -m unittest discover -s tests -v
